@@ -1,0 +1,203 @@
+/* pagina home */
+
+.home{
+    width:100%;
+}
+/* banner principal */
+
+.banner_home{
+    width: 100%;
+    min-height: 400px;
+    padding: 60px 8%;
+
+    display:flex;
+    align-items: center;
+
+    background-color: #191525;
+    color: #ffffff;
+}
+
+.banner_conteudo{
+    max-width: 100%;
+}
+
+.banner_conteudo h1{
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #f0ce89;
+}
+
+.banner_conteudo p{
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Botão */
+
+.banner_conteudo button{
+    padding: 12px 28px;
+
+    background-color:#f0ce89;
+    color: #191525;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3;
+}
+
+.banner_conteudo button:hover{
+    background-color: #dfb967;
+    transform: translateY(-2px);
+}
+
+/* destaques_home */
+
+.destaques_home{
+    width: 100%;
+    padding: 60px 8%;
+
+    background-color: #f8f6f2;
+    color: #191525;
+}
+
+.titulo_destaques{
+   text-align: center;
+   margin-bottom: 40px;
+}
+
+.titulo_destaques h2{
+     font-size: 30px;
+    margin-bottom: 12px;
+    color: #191525;
+}
+
+.titulo_destaques p{
+    font-size: 16px;
+    color: #666666;
+}
+
+.lista_destaques {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    gap: 25px;
+    justify-items: center;
+    align-items: stretch;
+}
+
+.destaques_home .livroCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 190px;
+    min-width: 0;
+    height: 100%;
+}
+
+.destaques_home .livroCard .autor {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    min-height: 2.6em;
+    line-height: 1.3;
+}   
+
+.destaques_home .livroCard h3 {
+    color: #191525;
+    font-size: 15px;
+    line-height: 1.3;
+    min-height: 2.6em;
+    margin: 12px 0 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.livroCard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.livroCard h3 {
+    min-height: 2.6em;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.genero {
+    color: #80652f;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.capaLivro {
+  width: 100%;
+  height: 230px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.capaLivro img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Apresentação_livraria */
+
+.sobre_home{
+    width: 100%;
+    padding: 70px 8%;
+
+    background-color: #191525;
+    color: #ffffff;
+
+    display: flex;
+    justify-content: center;
+}
+
+.sobre_conteudo{
+    max-width: 800px;
+    text-align: center;
+}
+
+.sobre_conteudo h2{
+    font-size: 30px;
+    color: #f0ce89;
+    margin-bottom: 20px;
+}
+
+.sobre_conteudo p{
+    font-size: 17px;
+    line-height: 1.7;
+    color:#d0c9d5;
+}
+
+@media (max-width: 900px) {
+  .lista_destaques {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .lista_destaques {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

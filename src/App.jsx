@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import Home from './paginas/home'
 import {
   carregarCarrinho,
   salvarCarrinho,
@@ -10,6 +11,73 @@ import {
   esvaziarCarrinho
 } from './componentes/carrinho'
 
+
+// Códigos de idiomas da Open Library para o MyMemory
+const codigosTraducao = {
+  jpn: 'ja',
+  chi: 'zh-CN',
+  kor: 'ko',
+  por: 'pt',
+  spa: 'es',
+  fre: 'fr',
+  ger: 'de',
+  ita: 'it',
+  rus: 'ru',
+  ara: 'ar',
+  dut: 'nl',
+  swe: 'sv',
+  pol: 'pl',
+  tur: 'tr',
+  hin: 'hi',
+  vie: 'vi',
+  tha: 'th'
+}
+
+// Traduz o título para inglês
+
+async function traduzirTitulo(titulo, idiomas = []) {
+
+  // Identifica o idioma original
+  const idiomaOriginal = idiomas.find(
+    idioma => codigosTraducao[idioma]
+  )
+
+  console.log('Título:', titulo)
+  console.log('Idiomas encontrados:', idiomas)
+  console.log('Idioma identificado:', idiomaOriginal)
+
+  // Se não reconhecer o idioma, mantém o original
+  if (!idiomaOriginal) {
+    return titulo
+  }
+
+  try {
+    const parametros = new URLSearchParams({
+      q: titulo,
+      langpair: `${codigosTraducao[idiomaOriginal]}|en`
+    })
+
+    const resposta = await fetch(
+      `https://api.mymemory.translated.net/get?${parametros}`
+    )
+
+    if (!resposta.ok) {
+      return titulo
+    }
+
+    const dados = await resposta.json()
+
+    if (dados.responseStatus !== 200) {
+      return titulo
+    }
+
+    return dados.responseData?.translatedText || titulo
+
+  } catch (error) {
+    console.error('Erro ao traduzir título:', error)
+    return titulo
+  }
+}
 
 function App() {
  
@@ -29,13 +97,35 @@ function App() {
 
   useEffect(() => {
 
+  const catalogoSalvo = localStorage.getItem('bloom_catalogo')
+
+  if (catalogoSalvo) {
+    const livrosSalvos = JSON.parse(catalogoSalvo)
+    console.log(
+    'Catálogo recuperado:',
+    livrosSalvos.slice(0, 5).map(livro => livro.titulo)
+)
+
+    setCatalogo(livrosSalvos)
+    setLivros(livrosSalvos.slice(0, 30))
+    setCarregando(false)
+
+    return
+  }
+
   async function buscarCatalogo() {
 
     try {
 
       const generos = [
         { nome: 'Suspense', assunto: 'thriller' },
-        { nome: 'Romance', assunto: 'romance' }
+        { nome: 'Romance', assunto: 'romance' },
+        { nome: 'Fantasia', assunto: 'fantasy'},
+        { nome: 'Ficção Científica', assunto: 'science_fiction'},
+        { nome: 'Terror', assunto: 'horror'},
+        { nome: 'Mistério', assunto: 'mystery'},
+        { nome: 'Aventura', assunto: 'adventure'},
+        { nome: 'Biografia', assunto: 'biografy'}
       ]
 
       const resultados = await Promise.all(
@@ -44,10 +134,10 @@ function App() {
 
           const parametros = new URLSearchParams({
             q: `subject:${genero.assunto}`,
-            lang: 'pt',
+            lang: 'en',
             sort: 'random',
             limit: '20',
-            fields: 'key,title,author_name,cover_i,publisher'
+            fields: 'key,title,author_name,cover_i,publisher,language'
           })
 
           const resposta = await fetch(
@@ -60,46 +150,66 @@ function App() {
 
           const dados = await resposta.json()
 
-          return (dados.docs || []).map(livro => ({
-            id: livro.key,
-            titulo: livro.title,
-            autor: livro.author_name?.join(', ') || 'Autor desconhecido',
-            capa: livro.cover_i
-              ? `https://covers.openlibrary.org/b/id/${livro.cover_i}-M.jpg`
-              : null,
-            editora: livro.publisher?.[0] || 'Não informada',
-            genero: genero.nome,
+          return Promise.all(
+  (dados.docs || [])
+    .filter(livro => livro.cover_i)
+    .map(async livro => ({
+      id: livro.key,
 
-            // Preço fictício para demonstração.
-            // Depois podemos criar preços individuais.
-            preco: 67.69
-          }))
+      titulo: await traduzirTitulo(
+        livro.title,
+        livro.language || []
+      ),
+
+      tituloOriginal: livro.title,
+      idiomas: livro.language || [],
+
+      autor: livro.author_name?.join(', ') || 'Autor desconhecido',
+
+      capa: `https://covers.openlibrary.org/b/id/${livro.cover_i}-M.jpg`,
+
+      editora: livro.publisher?.[0] || 'Não informada',
+
+      genero: genero.nome,
+
+      preco: 67.69
+    }))
+)
 
         })
 
       )
-
       const todosLivros = resultados.flat()
+      console.log('Quantidade por gênero:')
 
-      console.log('livros encontrados:', todosLivros)
-
+      generos.forEach(genero => {
       console.log(
-        'Suspense:',
-      todosLivros.filter(livro => livro.genero === 'Suspense').length
-    )
-
-    console.log(
-      'Suspense',
-      todosLivros.filter(livro => livro.genero === 'Romance').length
-    )
-
+      genero.nome,
+      todosLivros.filter(livro => livro.genero === genero.nome).length
+  )
+})
       // Evita livros repetidos
-      const livrosUnicos = Array.from(
-        new Map(todosLivros.map(livro => [livro.id, livro])).values()
-      )
+    const livrosUnicos = Array.from(
+    new Map(todosLivros.map(livro => [livro.id, livro])).values()
+)
 
-      setCatalogo(livrosUnicos)
-      setLivros(livrosUnicos.slice(0, 10))
+    // Mistura os livros de diferentes gêneros
+    const livrosMisturados = [...livrosUnicos]
+
+    for (let i = livrosMisturados.length - 1; i > 0; i--) {
+  const indiceAleatorio = Math.floor(Math.random() * (i + 1))
+
+  const temporario = livrosMisturados[i]
+
+  livrosMisturados[i] = livrosMisturados[indiceAleatorio]
+  livrosMisturados[indiceAleatorio] = temporario
+
+}
+
+    setCatalogo(livrosMisturados)
+    setLivros(livrosMisturados.slice(0, 30))
+
+    localStorage.setItem('bloom_catalogo', JSON.stringify(livrosMisturados))
 
       setErro(livrosUnicos.length === 0)
 
@@ -289,159 +399,7 @@ const quantidadeCarrinho = carrinho.reduce(
         
 
 
-  {/* Banner principal */}
-  <section className="banner">
-
-    <div className="banner_conteudo">
-
-      <p className="banner_subtitulo">
-        ━ Bem-vindo à Bloom
-      </p>
-
-      <h2>
-        Grandes histórias
-        <br />
-        te esperam
-      </h2>
-
-      <p className="banner_descricao">
-        Descubra novos mundos, viva grandes emoções
-        <br />
-        e encontre o próximo livro favorito.
-      </p>
-
-      {/* Pesquisa do banner */}
-      <div className="banner_pesquisa">
-
-        <span>⌕</span>
-
-        <input
-          type="text"
-          placeholder="Buscar por título, autor ou editora..."
-          value={termoBusca}
-          onChange={(e) => setTermoBusca(e.target.value)}
-        />
-      </div>
-
-      {/* Filtros de gênero */}
-      <div className="filtros">
-
-        <label>
-          <input type="checkbox"
-          checked={filtroSuspense}
-          onChange={(e) => setFiltroSuspense(e.target.checked)}
-          />
-          ♧ Suspense
-        </label>
-
-        <label>
-          <input type="checkbox"
-          checked={filtroRomance}
-          onChange={(e) => setFiltroRomance(e.target.checked)}
-          />
-          ♡ Romance
-        </label>
-
-        <label>
-          <input type="checkbox"
-          checked={filtroSuspense && filtroRomance}
-          onChange={(e) =>{
-            setFiltroSuspense(e.target.checked)
-            setFiltroRomance(e.target.checked)
-          }} 
-          />
-          Ambos
-        </label>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  {carregando && <p>carregando livros...</p>}
-
-  {erro && <p>Não foi possivel carregar os livros.</p>}
-
-  <section className='lancamento'>
-
-    <div className='tituloSelecao'>
-      <h2>Lançamentos</h2>
-      <a href="#">Ver todos →</a>
-    </div>
-
-    <div className='listaLivro'>
-
-      {!carregando && livrosFiltrados.length === 0 &&(
-        <p>Nenhum livro encontrado para esse Gênero</p>
-      )}
-
-
-     
-  {livrosFiltrados.slice(0, quantidadeVisivel).map((livro) => (
-
-  <div className='livroCard' key={livro.id}>
-
-    <div className='capaLivro'>
-
-      {livro.capa ? (
-        <img
-          src={livro.capa}
-          alt={`Capa de ${livro.titulo}`}
-        />
-      ) : (
-        <p>Capa indisponível</p>
-      )}
-
-    </div>
-
-    <h3>{livro.titulo}</h3>
-
-    <p className='autor'>
-      {livro.autor}
-    </p>
-
-    <span className='genero'>
-      {livro.genero}
-    </span>
-
-    <p className='editora'>
-      {livro.editora}
-    </p>
-
-    <p className='preco'>
-      R$ {livro.preco.toFixed(2).replace('.', ',')}
-    </p>
-
-    <button onClick={() => adicionarAoCarrinho(livro)}>
-    Adicionar ao carrinho
-    </button>
-
-  </div>
-        
-
-))}
-
-</div>
-
-{carregando && <p>Carregando livros...</p>}
-
-{erro && <p>Erro ao carregar livros </p>}
-
-{quantidadeVisivel < livrosFiltrados.length && (
-
-  <button 
-  className='botaoCarregar'
-  onClick={carregarMais}
-  disabled={carregando}
-  >
-    Carregar mais
-  </button>
-)}
-
-
-  </section>
-
+ <Home livros={catalogo} />
 
   </main>
 
