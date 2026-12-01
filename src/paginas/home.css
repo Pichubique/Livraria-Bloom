@@ -1,168 +1,267 @@
-/* pagina home */
 
-.home{
-    width:100%;
-}
-/* banner principal */
+/*HOME - LIVRARIA BLOOM*/
 
-.banner_home{
+.home {
     width: 100%;
-    min-height: 400px;
-    padding: 60px 8%;
-
-    display:flex;
-    align-items: center;
-
-    background-color: #191525;
-    color: #ffffff;
-}
-
-.banner_conteudo{
-    max-width: 100%;
-}
-
-.banner_conteudo h1{
-    font-size: 42px;
-    margin-bottom: 20px;
-    color: #f0ce89;
-}
-
-.banner_conteudo p{
-    font-size: 18px;
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-/* Botão */
-
-.banner_conteudo button{
-    padding: 12px 28px;
-
-    background-color:#f0ce89;
-    color: #191525;
-
-    border: none;
-    border-radius: 6px;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: 0.3;
-}
-
-.banner_conteudo button:hover{
-    background-color: #dfb967;
-    transform: translateY(-2px);
-}
-
-/* destaques_home */
-
-.destaques_home{
-    width: 100%;
-    padding: 60px 8%;
-
     background-color: #f8f6f2;
     color: #191525;
 }
 
-.titulo_destaques{
-   text-align: center;
-   margin-bottom: 40px;
+/* =====================================
+   BANNER PRINCIPAL
+===================================== */
+
+.banner_home {
+    width: 100%;
+    min-height: 370px;
+    padding: 65px 6%;
+
+    display: flex;
+    align-items: center;
+
+   background:
+    linear-gradient(
+        to right,
+        #191525 0%,
+        rgba(25, 21, 37, 0.95) 25%,
+        rgba(25, 21, 37, 0.55) 48%,
+        rgba(25, 21, 37, 0.08) 75%
+    ),
+    linear-gradient(
+        to top,
+        #191525 0%,
+        transparent 25%
+    ),
+    url('/imagens/banner-bloom.jpg');
+
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
 }
 
-.titulo_destaques h2{
-     font-size: 30px;
-    margin-bottom: 12px;
+.banner_conteudo {
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+}
+
+.banner_conteudo h1 {
+    max-width: 550px;
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1.08;
+    margin-bottom: 20px;
+    color: #f8f5f0;
+}
+
+.banner_conteudo p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #e2dce7;
+}
+
+.banner_conteudo button {
+    padding: 13px 30px;
+    background-color: #f0ce89;
+    color: #191525;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.banner_conteudo button:hover {
+    background-color: #dfb967;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   DESTAQUES
+===================================== */
+
+.destaques_home {
+    width: 100%;
+    padding: 45px 6% 60px;
+    background-color: #f8f6f2;
+}
+
+.titulo_destaques {
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.titulo_destaques h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 8px;
     color: #191525;
 }
 
-.titulo_destaques p{
-    font-size: 16px;
-    color: #666666;
+.titulo_destaques p {
+    font-size: 14px;
+    color: #77717b;
 }
+
+/* =====================================
+   GRADE DE LIVROS
+===================================== */
 
 .lista_destaques {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     width: 100%;
-    gap: 25px;
-    justify-items: center;
+    gap: 18px;
     align-items: stretch;
 }
+
+/* Cartão */
 
 .destaques_home .livroCard {
     display: flex;
     flex-direction: column;
+
     width: 100%;
-    max-width: 190px;
+    max-width: none;
     min-width: 0;
     height: 100%;
+
+    padding: 14px;
+
+    background-color: #ffffff;
+    border: 1px solid #e9e4dd;
+    border-radius: 9px;
+
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
-.destaques_home .livroCard .autor {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+.destaques_home .livroCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(25, 21, 37, 0.10);
+}
 
-    min-height: 2.6em;
-    line-height: 1.3;
-}   
+/* Capas */
+
+.destaques_home .capaLivro {
+    width: 100%;
+    height: 220px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    background-color: #f5f2ee;
+    border-radius: 5px;
+}
+
+.destaques_home .capaLivro img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Títulos */
 
 .destaques_home .livroCard h3 {
     color: #191525;
+    font-family: Arial, sans-serif;
     font-size: 15px;
-    line-height: 1.3;
-    min-height: 2.6em;
-    margin: 12px 0 8px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-.livroCard {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
+    line-height: 1.35;
 
-.livroCard h3 {
-    min-height: 2.6em;
-    line-height: 1.3;
+    min-height: 2.7em;
+    margin: 12px 0 6px;
+
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-.genero {
-    color: #80652f;
+/* Autor */
+
+.destaques_home .livroCard .autor {
+    color: #68616e;
     font-size: 13px;
-    margin-bottom: 8px;
+    line-height: 1.4;
+
+    min-height: 2.8em;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Gênero */
+
+.destaques_home .livroCard .genero {
+    color: #776b83;
+    font-size: 12px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+/* Preço */
+
+.destaques_home .livroCard .preco {
+    color: #191525;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+/* =====================================
+   PAGINAÇÃO
+===================================== */
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 40px 0 10px;
+}
+
+.paginacao button {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #ded6e3;
+    border-radius: 7px;
+
+    background-color: #ffffff;
+    color: #191525;
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.paginacao button:hover {
+    background-color: #eee8f0;
+    border-color: #b8a9c3;
+}
+
+.paginacao button.pagina_ativa {
+    background-color: #191525;
+    color: #f0ce89;
+    border-color: #191525;
     font-weight: bold;
 }
 
-.capaLivro {
-  width: 100%;
-  height: 230px;
+/* =====================================
+   SOBRE A LIVRARIA
+===================================== */
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  overflow: hidden;
-}
-
-.capaLivro img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Apresentação_livraria */
-
-.sobre_home{
+.sobre_home {
     width: 100%;
     padding: 70px 8%;
 
@@ -173,61 +272,76 @@
     justify-content: center;
 }
 
-.sobre_conteudo{
+.sobre_conteudo {
     max-width: 800px;
     text-align: center;
 }
 
-.sobre_conteudo h2{
+.sobre_conteudo h2 {
+    font-family: Georgia, serif;
     font-size: 30px;
     color: #f0ce89;
     margin-bottom: 20px;
 }
 
-.sobre_conteudo p{
-    font-size: 17px;
-    line-height: 1.7;
-    color:#d0c9d5;
+.sobre_conteudo p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #d0c9d5;
 }
 
-@media (max-width: 900px) {
-  .lista_destaques {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 1100px) {
+    .lista_destaques {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .lista_destaques {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .banner_home {
+        min-height: 330px;
+    }
 }
 
 @media (max-width: 600px) {
-  .lista_destaques {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+    .lista_destaques {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 
-.paginacao{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin: 40px 0;
-}
+    .destaques_home {
+        padding: 35px 4%;
+    }
 
-.paginacao button{
-    width: 42px;
-    height: 42px;
-    border: 1px solid #393044;
-    border-radius: 8px;
-    background-color: #191525;
-    color: #d0c9d5;
-    font-size: 16px;
-    transition: 0.3s;
-}
+    .destaques_home .livroCard {
+        padding: 9px;
+    }
 
-.paginacao button:hover{
-background-color: #393044;
-}
+    .destaques_home .capaLivro {
+        height: 190px;
+    }
 
-.paginacao button.pagina_ativa{
-    background-color: #f0ce89;
-    color: #191525;
-    border-color: #f0ce89;
-    font-weight: bold;
-} 
+    .banner_home {
+        min-height: 300px;
+        padding: 45px 6%;
+    }
+
+    .banner_conteudo h1 {
+        font-size: 34px;
+    }
+
+    .banner_conteudo p {
+        font-size: 15px;
+    }
+
+    .titulo_destaques h2 {
+        font-size: 24px;
+    }
+}

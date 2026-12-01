@@ -40,9 +40,13 @@ const codigosTraducao = {
 async function traduzirTitulo(titulo, idiomas = []) {
 
   // Identifica o idioma original
-  const idiomaOriginal = idiomas.find(
+  let idiomaOriginal = idiomas.find(
     idioma => codigosTraducao[idioma]
   )
+
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(titulo)) {
+  idiomaOriginal = 'jpn'
+}
 
   console.log('Título:', titulo)
   console.log('Idiomas encontrados:', idiomas)
@@ -100,18 +104,49 @@ function App() {
   const catalogoSalvo = localStorage.getItem('bloom_catalogoV2')
 
   if (catalogoSalvo) {
+
+  async function atualizarCatalogoSalvo() {
+
     const livrosSalvos = JSON.parse(catalogoSalvo)
-    console.log(
-    'Catálogo recuperado:',
-    livrosSalvos.slice(0, 5).map(livro => livro.titulo)
-)
 
-    setCatalogo(livrosSalvos)
-    setLivros(livrosSalvos.slice(0, 30))
+    const livrosAtualizados = await Promise.all(
+      livrosSalvos.map(async livro => {
+
+        const tituloOriginal = livro.tituloOriginal || livro.titulo
+
+        const tituloJapones = /[\u3040-\u30ff\u3400-\u9fff]/.test(tituloOriginal)
+
+        if (!tituloJapones) {
+          return livro
+        }
+
+        const tituloTraduzido = await traduzirTitulo(
+          tituloOriginal,
+          livro.idiomas || []
+        )
+
+        return {
+          ...livro,
+          titulo: tituloTraduzido
+        }
+      })
+    )
+
+    setCatalogo(livrosAtualizados)
+    setLivros(livrosAtualizados.slice(0, 30))
+
+    localStorage.setItem(
+      'bloom_catalogoV2',
+      JSON.stringify(livrosAtualizados)
+    )
+
     setCarregando(false)
-
-    return
   }
+
+  atualizarCatalogoSalvo()
+
+  return
+}
 
   async function buscarCatalogo() {
 

@@ -1,4 +1,5 @@
 import './home.css'
+import {useNavigate} from 'react-router-dom'
 
 function Home({
     livros = [],
@@ -6,6 +7,7 @@ function Home({
     totalPaginas,
     mudarPagina
      }){
+        const navegar = useNavigate()
     return(
         <main className="home">
             <section className="banner_home">
@@ -17,7 +19,7 @@ function Home({
                      e encontre livros que florecem em você.
                 </p>
 
-                <button>Explorar catálogo</button>
+                <button onClick={() => navegar('/catalogo')}>Explorar catálogo</button>
             </div>
 
             </section>
@@ -25,7 +27,7 @@ function Home({
             <section className="destaques_home">
                 
             <div className="titulo_destaques">
-                <h2>livro em destaque</h2>
+                <h2>livros em destaque </h2>
 
                 <p>
                     Hitórias selecionadas especialmente para você

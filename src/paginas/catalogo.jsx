@@ -56,7 +56,6 @@ function Catalogo({livros = []}){
 
          </aside>
 
-                <div className='livros_catalogo'></div>
 
                 <div className='livros_catalogo'>
 
