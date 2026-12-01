@@ -1,0 +1,92 @@
+import {useState} from 'react'
+import './catalogo.css'
+
+function Catalogo({livros = []}){
+
+    const [generoSelecionado, setGeneroSelecionado] = useState('Todos')
+
+    const generos = [
+        'Todos',
+        'Suspense',
+        'Romance',
+        'Fantasia',
+        'Ficção scientifica',
+        'Terror',
+        'Mistério',
+        'Aventura',
+        'Biografia'
+    ]
+
+    const livrosFiltrados = generoSelecionado === 'Todos'
+    ? livros
+    : livros.filter(livro => livro.genero === generoSelecionado)
+
+    return(
+        <main className='pagina_catalogo'>
+
+            <section className='cabecalho_catalogo'>
+                <h1>Nosso Catálogo</h1>
+
+                <p>Explore nossa coleção e explore
+                   sua proxima História favorita
+                </p>
+            </section>
+
+           
+
+                <section className='conteudo_catalogo'>
+
+                <aside className='filtros_catalogo'>
+
+                <h2>Gêneros</h2>
+
+                <div className='lista_filtros'>
+
+                 {generos.map(genero => (
+                 <button
+                    key={genero}
+                    className={generoSelecionado === genero ? 'filtro_ativo' : ''}
+                    onClick={() => setGeneroSelecionado(genero)}
+                >
+                    {genero}
+                </button>
+            ))}
+
+        </div>
+
+         </aside>
+
+                <div className='livros_catalogo'></div>
+
+                <div className='livros_catalogo'>
+
+                    {livrosFiltrados.map((livro) =>(
+                        <div className='livroCard' key={livro.id}>
+
+                            <div className='capaLivro'>
+                                {livro.capa ?(
+                                    <img 
+                                    src={livro.capa}
+                                    alt={livro.titulo} 
+                                    />
+                                ) : (
+                                    <p>Capa indisponível</p>
+                                )}
+                            
+                            </div>
+                            <h3>{livro.titulo}</h3>
+
+                            <p className='autor'>{livro.autor}</p>
+
+                            <p className='genero'>{livro.genero}</p>
+
+                            <p className='preco'>R$ {livro.preco.toFixed(2).replace('.',',')}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        </main>
+    )
+}
+
+export default Catalogo

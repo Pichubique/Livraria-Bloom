@@ -201,3 +201,33 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.paginacao{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0;
+}
+
+.paginacao button{
+    width: 42px;
+    height: 42px;
+    border: 1px solid #393044;
+    border-radius: 8px;
+    background-color: #191525;
+    color: #d0c9d5;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.paginacao button:hover{
+background-color: #393044;
+}
+
+.paginacao button.pagina_ativa{
+    background-color: #f0ce89;
+    color: #191525;
+    border-color: #f0ce89;
+    font-weight: bold;
+} 

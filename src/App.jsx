@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route, Link } from 'react-router-dom'
 import './App.css'
 import Home from './paginas/home'
+import Catalogo from './paginas/catalogo'
 import {
   carregarCarrinho,
   salvarCarrinho,
@@ -90,14 +92,12 @@ function App() {
   const [catalogo, setCatalogo] = useState([])
   const [carrinho, setCarrinho] = useState(carregarCarrinho)
   const [mostrarCarrinho, setMostrarCarrinho] = useState(false)
-  const [filtroSuspense,setFiltroSuspense] = useState(false)
-  const [filtroRomance, setFiltroRomance] = useState(false)  
   const [termoBusca, setTermoBusca] = useState('')
-  
+  const [paginaAtual, setPaginaAtual] = useState(1)
 
   useEffect(() => {
 
-  const catalogoSalvo = localStorage.getItem('bloom_catalogo')
+  const catalogoSalvo = localStorage.getItem('bloom_catalogoV2')
 
   if (catalogoSalvo) {
     const livrosSalvos = JSON.parse(catalogoSalvo)
@@ -134,9 +134,8 @@ function App() {
 
           const parametros = new URLSearchParams({
             q: `subject:${genero.assunto}`,
-            lang: 'en',
             sort: 'random',
-            limit: '20',
+            limit: '50',
             fields: 'key,title,author_name,cover_i,publisher,language'
           })
 
@@ -206,10 +205,12 @@ function App() {
 
 }
 
-    setCatalogo(livrosMisturados)
-    setLivros(livrosMisturados.slice(0, 30))
+ const catalogoFinal = livrosMisturados.slice(0, 120)
 
-    localStorage.setItem('bloom_catalogo', JSON.stringify(livrosMisturados))
+ setCatalogo(catalogoFinal)
+ setLivros(catalogoFinal.slice(0, 30))
+
+ localStorage.setItem('bloom_catalogoV2', JSON.stringify(catalogoFinal))
 
       setErro(livrosUnicos.length === 0)
 
@@ -240,21 +241,23 @@ function carregarMais() {
 
 }
 
-const livrosFiltrados = catalogo.filter(livro =>{
-  
-  const correpondeBusca =
-  livro.titulo.toLowerCase().includes(termoBusca.toLowerCase()) ||
-  livro.autor.toLowerCase().includes(termoBusca.toLowerCase()) ||
-  livro.editora.toLowerCase().includes(termoBusca.toLowerCase())
+const livrosPorPagina = 30
 
-  const correspondeGenero =
-  (filtroSuspense && filtroRomance) ||
-  (!filtroSuspense && !filtroRomance) ||
-  (filtroSuspense && livro.genero === 'Suspense') ||
-  (filtroRomance && livro.genero === 'Romance')
+const totalPaginas = Math.ceil(catalogo.length/livrosPorPagina)
 
-  return correpondeBusca && correspondeGenero
-})
+console.log('Total de livros:', catalogo.length)
+console.log('Total de páginas:', totalPaginas)
+
+const indiceInicial = (paginaAtual - 1) * livrosPorPagina
+
+const livrosDaPagina = catalogo.slice(
+  indiceInicial,
+  indiceInicial + livrosPorPagina
+)
+
+function mudarPagina(numero){
+  setPaginaAtual(numero)
+}
  
 
 // FUNÇÕES DO CARRINHO
@@ -305,10 +308,10 @@ const quantidadeCarrinho = carrinho.reduce(
       {/* navegação */}
 
      <nav className='menu'>
-      <a href="#">Inicio</a>
-      <a href="#">Catalogo</a>
-      <a href="#">Sobre nós</a>
-     </nav>
+  <Link to="/">Início</Link>
+  <Link to="/catalogo">Catálogo</Link>
+  <Link to="/sobre">Sobre nós</Link>
+  </nav>
 
      {/* pesquisa */}
 
@@ -397,9 +400,30 @@ const quantidadeCarrinho = carrinho.reduce(
 )}
     <main>
         
+  <Routes>
 
+    <Route
+      path="/"
+      element={
+        <Home
+          livros={livrosDaPagina}
+          paginaAtual={paginaAtual}
+          totalPaginas={totalPaginas}
+          mudarPagina={mudarPagina}
+        />
+      }
+    />
 
- <Home livros={catalogo} />
+    <Route
+      path="/catalogo"
+      element={
+        <Catalogo
+          livros={catalogo}
+        />
+      }
+    />
+
+  </Routes>
 
   </main>
 

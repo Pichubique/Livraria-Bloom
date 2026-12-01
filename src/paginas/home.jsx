@@ -1,6 +1,11 @@
 import './home.css'
 
-function Home({livros = [] }){
+function Home({
+    livros = [],
+    paginaAtual,
+    totalPaginas,
+    mudarPagina
+     }){
     return(
         <main className="home">
             <section className="banner_home">
@@ -18,6 +23,7 @@ function Home({livros = [] }){
             </section>
 
             <section className="destaques_home">
+                
             <div className="titulo_destaques">
                 <h2>livro em destaque</h2>
 
@@ -28,7 +34,7 @@ function Home({livros = [] }){
             </div>
 
             <div className="lista_destaques">
-                {livros.slice(0,30).map((livro) =>(
+                {livros.map((livro) =>(
                     <div className='livroCard' key={livro.id}>
                         <div className='capaLivro'>
 
@@ -38,6 +44,8 @@ function Home({livros = [] }){
                                 <p>Capa indisponivel</p>
                             )}
                         </div>
+
+                     
 
                        <h3>{livro.titulo}</h3>
 
@@ -55,6 +63,20 @@ function Home({livros = [] }){
                 ))}
 
             </div>
+
+                        <div className='paginacao'>
+
+                            {Array.from({length:totalPaginas}, (_,index) =>(
+                                <button 
+                                key={index}
+                                className={paginaAtual === index + 1? 'pagina_ativa' : ''}
+                                onClick={() => mudarPagina(index + 1)}
+                                >
+                                    {index + 1}
+
+                                </button>
+                            ))}
+                        </div>
 
             </section>
 
