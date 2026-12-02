@@ -172,7 +172,7 @@ function App() {
             q: `subject:${genero.assunto}`,
             sort: 'random',
             limit: '50',
-            fields: 'key,title,author_name,cover_i,publisher,language'
+            fields: 'key,title,author_name,cover_i,publisher,language,subject'
           })
 
           const resposta = await fetch(
@@ -184,6 +184,9 @@ function App() {
           }
 
           const dados = await resposta.json()
+
+          console.log('Gênero pesquisado:', genero.nome)
+console.log('Assuntos recebidos:', dados.docs?.[0]?.subject)
 
           return Promise.all(
   (dados.docs || [])
@@ -207,6 +210,8 @@ function App() {
 
       genero: genero.nome,
 
+      temas: livro.subject || [],
+
       preco: 67.69
     }))
 )
@@ -215,6 +220,9 @@ function App() {
 
       )
       const todosLivros = resultados.flat()
+      console.log('Exemplo de livro recebido:', todosLivros[0])
+
+
       console.log('Quantidade por gênero:')
 
       generos.forEach(genero => {
@@ -223,10 +231,84 @@ function App() {
       todosLivros.filter(livro => livro.genero === genero.nome).length
   )
 })
-      // Evita livros repetidos
-    const livrosUnicos = Array.from(
-    new Map(todosLivros.map(livro => [livro.id, livro])).values()
+      // Evita livros repetido
+
+   
+// Evita livros repetidos e combina seus gêneros e assuntos
+    const mapaLivros = new Map()
+
+    todosLivros.forEach(livro => {
+
+    const existente = mapaLivros.get(livro.id)
+
+    if (!existente) {
+
+    mapaLivros.set(livro.id, {
+      ...livro,
+      generos: [livro.genero],
+      temas: livro.temas || []
+    })
+
+    } else {
+
+    existente.generos = [
+      ...new Set([...existente.generos, livro.genero])
+    ]
+
+    existente.temas = [
+      ...new Set([
+        ...existente.temas,
+        ...(livro.temas || [])
+      ])
+    ]
+
+  }
+
+})
+
+    const livrosUnicos = Array.from(mapaLivros.values())
+
+    console.log(
+    'Livros com múltiplos gêneros:',
+    livrosUnicos.filter(livro => livro.generos.length > 1)
 )
+
+
+// Identifica gêneros adicionais pelos assuntos da Open Library
+  const regrasGeneros = {
+  'Suspense': ['thriller', 'suspense'],
+  'Romance': ['romance', 'love stories'],
+  'Fantasia': ['fantasy'],
+  'Ficção Científica': ['science fiction', 'sci-fi'],
+  'Terror': ['horror'],
+  'Mistério': ['mystery', 'detective fiction'],
+  'Aventura': ['adventure'],
+  'Biografia': ['biography', 'biographies', 'autobiography', 'memoir']
+}
+
+// Analisa os assuntos de cada livro
+  livrosUnicos.forEach(livro => {
+
+  const assuntos = (livro.temas || [])
+    .join(' ')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+
+  Object.entries(regrasGeneros).forEach(([genero, palavras]) => {
+
+    const encontrou = palavras.some(palavra =>
+      assuntos.includes(palavra)
+    )
+
+    if (encontrou && !livro.generos.includes(genero)) {
+      livro.generos.push(genero)
+    }
+
+  })
+
+})
+
 
     // Mistura os livros de diferentes gêneros
     const livrosMisturados = [...livrosUnicos]

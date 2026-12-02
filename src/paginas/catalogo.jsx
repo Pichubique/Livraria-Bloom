@@ -19,7 +19,8 @@ function Catalogo({livros = []}){
 
     const livrosFiltrados = generoSelecionado === 'Todos'
     ? livros
-    : livros.filter(livro => livro.genero === generoSelecionado)
+    : livros.filter(livro => livro.generos?.includes(generoSelecionado) ||
+    livro.genero === generoSelecionado)
 
     return(
         <main className='pagina_catalogo'>
@@ -77,7 +78,9 @@ function Catalogo({livros = []}){
 
                             <p className='autor'>{livro.autor}</p>
 
-                            <p className='genero'>{livro.genero}</p>
+                            <p className='genero'>
+                                {livro.generos?.join('•') || livro.genero}
+                            </p>
 
                             <p className='preco'>R$ {livro.preco.toFixed(2).replace('.',',')}</p>
                         </div>

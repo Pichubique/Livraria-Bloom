@@ -53,7 +53,9 @@ function Home({
 
                         <p className='autor'>{livro.autor}</p>
 
-                        <p className='genero'>{livro.genero}</p>
+                        <p className='genero'>
+                        {livro.generos?.join(' • ') || livro.genero}
+                        </p>
 
                         <p className='preco'>
                             
