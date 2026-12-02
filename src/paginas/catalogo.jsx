@@ -10,7 +10,7 @@ function Catalogo({livros = []}){
         'Suspense',
         'Romance',
         'Fantasia',
-        'Ficção scientifica',
+        'Ficção Científica',
         'Terror',
         'Mistério',
         'Aventura',

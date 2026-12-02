@@ -73,6 +73,7 @@ async function traduzirTitulo(titulo, idiomas = []) {
 
     const dados = await resposta.json()
 
+
     if (dados.responseStatus !== 200) {
       return titulo
     }
