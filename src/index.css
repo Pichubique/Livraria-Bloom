@@ -52,6 +52,12 @@
 
 body {
   margin: 0;
+  background-color: #191525;
+  background-image: url('/imagens/fundo.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 #root {

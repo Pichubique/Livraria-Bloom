@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import './catalogo.css'
 
+
 function Catalogo({livros = []}){
 
     const [generoSelecionado, setGeneroSelecionado] = useState('Todos')
