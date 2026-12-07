@@ -6,7 +6,8 @@ function Home({
     livros = [],
     paginaAtual,
     totalPaginas,
-    mudarPagina
+    mudarPagina,
+    adicionarAoCarrinho
      }){
         const navegar = useNavigate()
     return(
@@ -63,6 +64,12 @@ function Home({
                            R$ {livro.preco.toFixed(2).replace('.',',')}
 
                         </p>
+                        <button
+                        className="adicionarCarrinho"
+                        onClick={() => adicionarAoCarrinho(livro)}
+                        >
+                            Adicionar ao carrinho
+                        </button>
 
                         </div>
                 ))}

@@ -1,0 +1,259 @@
+
+/* =====================================
+   PÁGINA DO CARRINHO - BLOOM
+===================================== */
+
+.paginaCarrinho {
+    min-height: 100vh;
+    padding: 55px 7%;
+    background:
+    radial-gradient(circle at top right, #eee5f0 0%, transparent 32%),
+    #f8f6f2;    
+    color: #191525;
+}
+
+/* CABEÇALHO */
+
+.paginaCarrinho h1 {
+    font-size: 34px;
+    color: #191525;
+    margin-bottom: 10px;
+}
+
+.subtituloCarrinho {
+    color: #77717e;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudoCarrinho {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 35px;
+    align-items: start;
+}
+
+/* LISTA DE LIVROS */
+
+.itensCarrinho {
+    background-color: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    border: 1px solid #eee8ef;
+    box-shadow: 0 4px 18px rgba(25, 21, 37, 0.06);
+}
+
+.itemCarrinho {
+    display: grid;
+    grid-template-columns: 100px 1fr auto auto;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid #eeeaf0;
+}
+
+.itemCarrinho:first-child {
+    padding-top: 5px;
+}
+
+.informacoesLivro h3 {
+    font-size: 17px;
+    color: #191525;
+    margin-bottom: 8px;
+}
+
+.informacoesLivro p {
+    color: #82788a;
+    font-size: 14px;
+}
+
+/* QUANTIDADE */
+
+.controleQuantidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.controleQuantidade button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e2dce8;
+    border-radius: 7px;
+    background-color: #f8f6f2;
+    color: #49334f;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.controleQuantidade button:hover {
+    background-color: #e9dfec;
+}
+
+.controleQuantidade span {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* SUBTOTAL DO LIVRO */
+
+.itemCarrinho strong {
+    color: #49334f;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* ESVAZIAR CARRINHO */
+
+.limparCarrinho {
+    margin-top: 22px;
+    padding: 10px 15px;
+    background: transparent;
+    border: 1px solid #d9cbdc;
+    border-radius: 7px;
+    color: #765b7d;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.limparCarrinho:hover {
+    background-color: #f4edf5;
+}
+
+/* RESUMO DO PEDIDO */
+
+.resumoCarrinho {
+    background-color: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    border: 1px solid #eee8ef;
+    box-shadow: 0 4px 18px rgba(25, 21, 37, 0.06);
+}
+
+.resumoCarrinho h2 {
+    font-size: 21px;
+    margin-bottom: 25px;
+    color: #191525;
+}
+
+.linhaResumo {
+    display: flex;
+    justify-content: space-between;
+    color: #77717e;
+    font-size: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eeeaf0;
+}
+
+.totalCarrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0;
+    font-size: 16px;
+}
+
+.totalCarrinho strong {
+    color: #49334f;
+    font-size: 22px;
+}
+
+/* FINALIZAR COMPRA */
+
+.finalizarCompra {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #191525;
+    color: #f0ce89;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.finalizarCompra:hover {
+    background-color: #49334f;
+    transform: translateY(-2px);
+}
+
+/* CARRINHO VAZIO */
+
+.carrinhoVazio {
+    background-color: #fff;
+    padding: 65px 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(25, 21, 37, 0.06);
+}
+
+.carrinhoVazio h2 {
+    color: #49334f;
+    margin-bottom: 12px;
+}
+
+.carrinhoVazio p {
+    color: #88818d;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .conteudoCarrinho {
+        grid-template-columns: 1fr;
+    }
+
+    .resumoCarrinho {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .paginaCarrinho {
+        padding: 35px 5%;
+    }
+
+    .paginaCarrinho h1 {
+        font-size: 28px;
+    }
+
+    .itensCarrinho {
+        padding: 18px;
+    }
+
+   .itemCarrinho {
+    grid-template-columns: 75px 1fr;
+    gap: 12px;
+}
+
+.capaCarrinho {
+    width: 70px;
+    height: 105px;
+    grid-row: span 2;
+}
+
+.controleQuantidade {
+    grid-column: 2;
+}
+
+.itemCarrinho > strong {
+    grid-column: 2;
+}
+    .controleQuantidade {
+        gap: 8px;
+    }
+}
+
+.capaCarrinho {
+    width: 90px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 5px;
+    background-color: #f8f6f2;
+    box-shadow: 0 3px 10px rgba(25, 21, 37, 0.12);
+}

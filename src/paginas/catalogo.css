@@ -173,3 +173,29 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+.adicionarCarrinho {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 12px;
+
+    background-color: #191525;
+    color: #f0ce89;
+
+    border: 1px solid #191525;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.adicionarCarrinho:hover {
+    background-color: #f0ce89;
+    color: #191525;
+    border-color: #f0ce89;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 21, 37, 0.15);
+}

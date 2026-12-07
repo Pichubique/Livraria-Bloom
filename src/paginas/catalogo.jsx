@@ -1,8 +1,12 @@
 import {useState} from 'react'
 import './catalogo.css'
 
+<<<<<<< HEAD
 
 function Catalogo({livros = []}){
+=======
+function Catalogo({livros = [], adicionarAoCarrinho}){
+>>>>>>> 5fe79ba (Pagina carrinho(incompleta) pagina admin(superIncompleta) botão de adicionar remover e esvaziar carrinho)
 
     const [generoSelecionado, setGeneroSelecionado] = useState('Todos')
 
@@ -84,6 +88,12 @@ function Catalogo({livros = []}){
                             </p>
 
                             <p className='preco'>R$ {livro.preco.toFixed(2).replace('.',',')}</p>
+                            <button
+                                className="adicionarCarrinho"   
+                                onClick={() => adicionarAoCarrinho(livro)}
+                            >
+                                    Adicionar ao carrinho
+                            </button>
                         </div>
                     ))}
                 </div>

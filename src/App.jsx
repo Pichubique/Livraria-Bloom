@@ -3,6 +3,8 @@ import { Routes, Route, Link } from 'react-router-dom'
 import './App.css'
 import Home from './paginas/home'
 import Catalogo from './paginas/catalogo'
+import Admin from './paginas/admin'
+import Carrinho from './paginas/Carrinho'
 import {
   carregarCarrinho,
   salvarCarrinho,
@@ -11,7 +13,7 @@ import {
   aumentarQuantidade,
   calculoTotal,
   esvaziarCarrinho
-} from './componentes/carrinho'
+} from './componentes/funcCarrinho'
 
 
 // Códigos de idiomas da Open Library para o MyMemory
@@ -157,7 +159,7 @@ function App() {
         { nome: 'Suspense', assunto: 'thriller' },
         { nome: 'Romance', assunto: 'romance' },
         { nome: 'Fantasia', assunto: 'fantasy'},
-        { nome: 'Ficção Científica', assunto: 'science_fiction'},
+        { nome: 'FC', assunto: 'science_fiction'},
         { nome: 'Terror', assunto: 'horror'},
         { nome: 'Mistério', assunto: 'mystery'},
         { nome: 'Aventura', assunto: 'adventure'},
@@ -450,10 +452,10 @@ const quantidadeCarrinho = carrinho.reduce(
 
     <span className='separador'></span>
 
-    <button className='carrinho' onClick={() => setMostrarCarrinho(!mostrarCarrinho)}>
-      🛒 Carrinho 
-      <span className='contador'>{quantidadeCarrinho}</span>
-    </button>
+   <Link to="/carrinho" className="botaoCarrinho">
+    🛒
+    <span>{carrinho.reduce((total, item) => total + item.quantidade, 0)}</span>
+    </Link>
     
 
   </div>
@@ -528,6 +530,7 @@ const quantidadeCarrinho = carrinho.reduce(
           paginaAtual={paginaAtual}
           totalPaginas={totalPaginas}
           mudarPagina={mudarPagina}
+          adicionarAoCarrinho={adicionarAoCarrinho}
         />
       }
     />
@@ -537,9 +540,22 @@ const quantidadeCarrinho = carrinho.reduce(
       element={
         <Catalogo
           livros={catalogo}
+          adicionarAoCarrinho={adicionarAoCarrinho}
         />
       }
     />
+
+    <Route
+    path='/admin'
+    element={<Admin/>}
+    />
+    <Route
+    path='/carrinho'
+    element={<Carrinho
+    carrinho={carrinho}
+    setCarrinho={setCarrinho}/>}
+    />
+    
 
   </Routes>
 

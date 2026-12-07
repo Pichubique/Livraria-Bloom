@@ -31,7 +31,8 @@ item.id === livro.id
 return[
 	...carrinho,{
 	id: livro.id,
-	nome: livro.nome,
+	nome: livro.titulo || livro.nome,
+	capa: livro.capa,
 	preco: livro.preco,
 	quantidade: 1
 
