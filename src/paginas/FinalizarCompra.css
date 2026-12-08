@@ -1,0 +1,269 @@
+
+/* =====================================
+   FINALIZAÇÃO DE COMPRA - BLOOM
+===================================== */
+
+.paginaPagamento {
+    min-height: 100vh;
+    padding: 55px 8%;
+    background:
+        radial-gradient(circle at top right, #eee5f0 0%, transparent 30%),
+        #f8f6f2;
+    color: #191525;
+}
+
+.paginaPagamento > h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtituloPagamento {
+    color: #77717e;
+    margin-bottom: 35px;
+}
+
+/* FORMULÁRIO */
+
+.paginaPagamento form {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 25px;
+    align-items: start;
+}
+
+/* BLOCOS */
+
+.blocoPagamento {
+    background: #fff;
+    border: 1px solid #eee8ef;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(25, 21, 37, 0.05);
+}
+
+.blocoPagamento h2 {
+    font-size: 21px;
+    margin-bottom: 22px;
+    color: #191525;
+}
+
+/* CAMPOS */
+
+.blocoPagamento > label,
+.dadosCartao label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 8px;
+    color: #49334f;
+}
+
+.blocoPagamento input:not([type="radio"]),
+.dadosCartao input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd5e2;
+    border-radius: 7px;
+    background: #fdfcfd;
+    color: #191525;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.blocoPagamento input:focus {
+    border-color: #a58aaf;
+    box-shadow: 0 0 0 3px rgba(165, 138, 175, 0.12);
+}
+
+/* OPÇÕES DE PAGAMENTO */
+
+.opcoesPagamento {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.opcaoPagamento {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid #e2dce8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.opcaoPagamento:hover {
+    background: #f8f4fa;
+}
+
+.opcaoPagamento.selecionado {
+    border-color: #8c7198;
+    background: #f2edf5;
+    color: #49334f;
+    font-weight: bold;
+}
+
+.opcaoPagamento input {
+    accent-color: #49334f;
+}
+
+/* DADOS DO CARTÃO */
+
+.dadosCartao {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f6f2;
+    border-radius: 9px;
+}
+
+.dadosCartao p,
+.avisoPagamento {
+    color: #77717e;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.avisoPagamento {
+    margin-top: 20px;
+    padding: 14px;
+    background: #f5f0f7;
+    border-radius: 7px;
+}
+
+/* RESUMO */
+
+.resumoFinal {
+    position: sticky;
+    top: 25px;
+}
+
+.itemResumo {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeaf0;
+    font-size: 13px;
+    color: #625d69;
+}
+
+.itemResumo strong {
+    color: #49334f;
+    white-space: nowrap;
+}
+
+.totalFinal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+    font-size: 16px;
+}
+
+.totalFinal strong {
+    font-size: 23px;
+    color: #49334f;
+}
+
+/* BOTÃO */
+
+.confirmarPagamento {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #191525;
+    color: #f0ce89;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.confirmarPagamento:hover {
+    background: #49334f;
+    transform: translateY(-2px);
+}
+
+.resumoFinal small {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: #88818d;
+    line-height: 1.5;
+}
+
+/* CONFIRMAÇÃO */
+
+.pagamentoSucesso {
+    max-width: 600px;
+    margin: 70px auto;
+    padding: 55px 30px;
+    text-align: center;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(25, 21, 37, 0.07);
+}
+
+.pagamentoSucesso > span {
+    font-size: 55px;
+    color: #b28c51;
+}
+
+.pagamentoSucesso h1 {
+    color: #49334f;
+    margin: 15px 0;
+}
+
+.pagamentoSucesso p {
+    color: #77717e;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.pagamentoSucesso button {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 7px;
+    background: #191525;
+    color: #f0ce89;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .paginaPagamento form {
+        grid-template-columns: 1fr;
+    }
+
+    .resumoFinal {
+        position: static;
+    }
+}
+
+@media (max-width: 550px) {
+    .paginaPagamento {
+        padding: 35px 5%;
+    }
+
+    .paginaPagamento > h1 {
+        font-size: 28px;
+    }
+
+    .blocoPagamento {
+        padding: 20px;
+    }
+
+    .opcoesPagamento {
+        grid-template-columns: 1fr;
+    }
+}

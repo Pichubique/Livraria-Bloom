@@ -5,6 +5,8 @@ import Home from './paginas/home'
 import Catalogo from './paginas/catalogo'
 import Admin from './paginas/admin'
 import Carrinho from './paginas/Carrinho'
+import Sobre from './paginas/sobreNos'
+import FinalizarCompra from './paginas/FinalizarCompra'
 import {
   carregarCarrinho,
   salvarCarrinho,
@@ -159,7 +161,7 @@ function App() {
         { nome: 'Suspense', assunto: 'thriller' },
         { nome: 'Romance', assunto: 'romance' },
         { nome: 'Fantasia', assunto: 'fantasy'},
-        { nome: 'FC', assunto: 'science_fiction'},
+        { nome: 'Ficção Cientifica', assunto: 'science_fiction'},
         { nome: 'Terror', assunto: 'horror'},
         { nome: 'Mistério', assunto: 'mystery'},
         { nome: 'Aventura', assunto: 'adventure'},
@@ -361,18 +363,28 @@ function carregarMais() {
 
 }
 
+const catalogoFiltrado = catalogo.filter(livro => {
+    const termo = termoBusca.toLowerCase().trim()
+
+    return (
+        livro.titulo?.toLowerCase().includes(termo) ||
+        livro.autor?.toLowerCase().includes(termo) ||
+        livro.editora?.toLowerCase().includes(termo)
+    )
+})
+
 const livrosPorPagina = 30
 
-const totalPaginas = Math.ceil(catalogo.length/livrosPorPagina)
+const totalPaginas = Math.ceil(catalogoFiltrado.length / livrosPorPagina)
 
 console.log('Total de livros:', catalogo.length)
 console.log('Total de páginas:', totalPaginas)
 
 const indiceInicial = (paginaAtual - 1) * livrosPorPagina
 
-const livrosDaPagina = catalogo.slice(
-  indiceInicial,
-  indiceInicial + livrosPorPagina
+const livrosDaPagina = catalogoFiltrado.slice(
+   indiceInicial,
+   indiceInicial + livrosPorPagina
 )
 
 function mudarPagina(numero){
@@ -539,22 +551,40 @@ const quantidadeCarrinho = carrinho.reduce(
       path="/catalogo"
       element={
         <Catalogo
-          livros={catalogo}
+          livros={catalogoFiltrado}
           adicionarAoCarrinho={adicionarAoCarrinho}
         />
       }
     />
 
-    <Route
-    path='/admin'
-    element={<Admin/>}
+  <Route
+    path="/admin"
+    element={
+        <Admin
+        catalogo={catalogo}
+        />
+    }
     />
+
     <Route
     path='/carrinho'
     element={<Carrinho
     carrinho={carrinho}
     setCarrinho={setCarrinho}/>}
     />
+
+    <Route path='sobre'
+    element={<Sobre/>}/>
+
+    <Route
+    path="/finalizar-compra"
+    element={
+        <FinalizarCompra
+            carrinho={carrinho}
+            setCarrinho={setCarrinho}
+        />
+      }
+        />
     
 
   </Routes>

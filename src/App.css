@@ -43,23 +43,65 @@ gap: 25px;
 
 /* menu */
 
-.menu{
-  display: flex;
-  align-items: center;
-  gap: 30px;
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    column-gap: 30px;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
-.menu a{
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 14px;
-  padding: 10px 0;
-  transition: color 0.2;
+.menu a + a {
+    margin-left: 15px;
 }
 
-.menu a:hover{
-  color: #e8c27a;
-  
+
+.menu a {
+    position: relative;
+
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+
+    padding: 10px 0;
+
+    transition: color 0.25s ease, transform 0.15s ease;
+}
+
+/* Linha dourada */
+
+.menu a::after {
+    content: "";
+
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background-color: #f0ce89;
+
+    transition: width 0.25s ease;
+}
+
+/* Ao passar o mouse */
+
+.menu a:hover {
+    color: #f0ce89;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+/* Ao clicar */
+
+.menu a:active {
+    transform: scale(0.94);
+    color: #dfb967;
 }
 
 /* pesquisa */
@@ -114,6 +156,58 @@ gap: 25px;
 .acoes_usuario a:hover{
   color: #e8c27a;
 }
+
+
+/* BOTÃO DO CARRINHO */
+
+.botaoCarrinho {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width:  100px;
+    height: 48px;
+
+    background-color: #30283e;
+    border: 1px solid #51445f;
+    border-radius: 12px;
+
+    color: #f0ce89 !important;
+    font-size: 25px !important;
+
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.botaoCarrinho:hover {
+    background-color: #453753;
+    border-color: #f0ce89;
+    transform: translateY(-2px);
+}
+
+.botaoCarrinho span {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    background-color: #f0ce89;
+    color: #191525;
+
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+}
+
 
 .separador{
   height: 25px;

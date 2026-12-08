@@ -2,6 +2,28 @@ import './home.css'
 import {useNavigate} from 'react-router-dom'
 
 
+function obterGenerosUnicos(livro) {
+    const generos = livro.generos?.length
+        ? livro.generos
+        : [livro.genero];
+
+    const equivalencias = {
+        'fc': 'Ficção Científica',
+        'ficcao cientifica': 'Ficção Científica',
+        'ficção cientifica': 'Ficção Científica',
+        'ficção científica': 'Ficção Científica'
+    };
+
+    const resultado = generos
+        .filter(Boolean)
+        .map(genero => {
+            const chave = genero.trim().toLowerCase();
+            return equivalencias[chave] || genero.trim();
+        });
+
+    return [...new Set(resultado)];
+}
+
 function Home({
     livros = [],
     paginaAtual,
@@ -55,9 +77,15 @@ function Home({
 
                         <p className='autor'>{livro.autor}</p>
 
-                        <p className='genero'>
-                        {livro.generos?.join(' • ') || livro.genero}
-                        </p>
+                        
+                        <div className="lista_generos">
+                        {obterGenerosUnicos(livro).map(genero => (
+                         <span className="genero" key={`${livro.id}-${genero}`}>
+                             {genero}
+                         </span>
+                        ))}
+                        </div>
+
 
                         <p className='preco'>
                             

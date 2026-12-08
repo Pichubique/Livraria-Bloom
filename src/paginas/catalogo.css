@@ -77,8 +77,40 @@
 .livros_catalogo {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
     gap: 25px;
 }
+
+/* ALINHAMENTO DOS CARTÕES DO CATÁLOGO */
+
+.livros_catalogo .livroCard {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Botões sempre na parte inferior */
+
+.livros_catalogo .adicionarCarrinho {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+
+/* ALINHAMENTO DOS PREÇOS E BOTÕES */
+
+.livros_catalogo .livroCard .preco {
+    margin-top: auto;
+    padding-top: 12px;
+    text-align: center;
+}
+
+.livros_catalogo .adicionarCarrinho {
+    margin-top: 12px;
+    flex-shrink: 0;
+}
+
+
 
 /* Cards */
 
@@ -179,8 +211,8 @@
     padding: 12px 15px;
     margin-top: 12px;
 
-    background-color: #191525;
-    color: #f0ce89;
+    background-color: #f0ce89;
+    color: #191525;
 
     border: 1px solid #191525;
     border-radius: 8px;
@@ -193,9 +225,47 @@
 }
 
 .adicionarCarrinho:hover {
-    background-color: #f0ce89;
+    background-color: #eec063;
     color: #191525;
     border-color: #f0ce89;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(25, 21, 37, 0.15);
 }
+
+
+/* EFEITO AO CLICAR */
+
+.adicionarCarrinho:active {
+    transform: scale(0.96);
+    background-color: #dfb967;
+    box-shadow: inset 0 3px 5px rgba(25, 21, 37, 0.2);
+}
+
+/* FOCO PELO TECLADO */
+
+.adicionarCarrinho:focus-visible {
+    outline: 2px solid #f0ce89;
+    outline-offset: 3px;
+}
+
+
+.lista_generos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.lista_generos .genero {
+    display: inline-block;
+    background-color: #eeeaf1;
+    color: #51465f;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 0;
+    text-align: center;
+}
+

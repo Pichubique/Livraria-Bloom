@@ -102,8 +102,13 @@ function Carrinho({ carrinho, setCarrinho }) {
                             </strong>
                         </div>
 
-                        <button className='finalizarCompra'>
+                        <button
+                     className='finalizarCompra'
+                     onClick={() => window.location.href = '/finalizar-compra'}
+                        >
+
                             Finalizar Compra
+
                         </button>
                     </aside>
 

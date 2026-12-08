@@ -1,12 +1,36 @@
 import {useState} from 'react'
 import './catalogo.css'
 
-<<<<<<< HEAD
 
-function Catalogo({livros = []}){
-=======
+
+function obterGenerosUnicos(livro) {
+    const generos = livro.generos?.length
+        ? livro.generos
+        : [livro.genero];
+
+    const equivalencias = {
+        'fc': 'Ficção Científica',
+        'ficcao cientifica': 'Ficção Científica'
+    };
+
+    const resultado = generos
+        .filter(Boolean)
+        .map(genero => {
+            const chave = genero
+                .trim()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+
+            return equivalencias[chave] || genero.trim();
+        });
+
+    return [...new Set(resultado)];
+}
+
+
 function Catalogo({livros = [], adicionarAoCarrinho}){
->>>>>>> 5fe79ba (Pagina carrinho(incompleta) pagina admin(superIncompleta) botão de adicionar remover e esvaziar carrinho)
+
 
     const [generoSelecionado, setGeneroSelecionado] = useState('Todos')
 
@@ -22,11 +46,11 @@ function Catalogo({livros = [], adicionarAoCarrinho}){
         'Biografia'
     ]
 
-    const livrosFiltrados = generoSelecionado === 'Todos'
-    ? livros
-    : livros.filter(livro => livro.generos?.includes(generoSelecionado) ||
-    livro.genero === generoSelecionado)
-
+        const livrosFiltrados = generoSelecionado === 'Todos'
+         ? livros
+         : livros.filter(livro =>
+        obterGenerosUnicos(livro).includes(generoSelecionado)
+        )
     return(
         <main className='pagina_catalogo'>
 
@@ -83,9 +107,13 @@ function Catalogo({livros = [], adicionarAoCarrinho}){
 
                             <p className='autor'>{livro.autor}</p>
 
-                            <p className='genero'>
-                                {livro.generos?.join('•') || livro.genero}
-                            </p>
+                           <div className="lista_generos">
+                            {obterGenerosUnicos(livro).map(genero => (
+                             <span className="genero" key={`${livro.id}-${genero}`}>
+                                {genero}
+                             </span>
+                                ))}
+                            </div>
 
                             <p className='preco'>R$ {livro.preco.toFixed(2).replace('.',',')}</p>
                             <button
