@@ -1,0 +1,268 @@
+.pagina_cadastro {
+    width: 100%;
+    min-height: 620px;
+    padding: 64px 8%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    background:
+        radial-gradient(ellipse at 18% 20%, rgba(240, 206, 137, 0.13), transparent 34%),
+        #f8f6f2;
+    color: #191525;
+}
+
+.cadastro_apresentacao {
+    max-width: 520px;
+}
+
+.cadastro_selo,
+.cadastro_etiqueta {
+    color: #8c6b36;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.cadastro_apresentacao h1 {
+    margin: 20px 0 16px;
+    color: #191525;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+}
+
+.cadastro_apresentacao > p {
+    max-width: 420px;
+    color: #68616e;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.cadastro_detalhe {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    color: #51465f;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+}
+
+.cadastro_detalhe span:first-child {
+    color: #b28a4c;
+    font-size: 24px;
+}
+
+.cadastro_formulario {
+    width: 100%;
+    padding: 36px;
+    border: 1px solid #e8e1d8;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 18px 50px rgba(25, 21, 37, 0.08);
+    text-align: left;
+}
+
+.cadastro_formulario_titulo {
+    margin-bottom: 24px;
+}
+
+.cadastro_formulario_titulo h2 {
+    margin: 7px 0 5px;
+    color: #191525;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 30px;
+}
+
+.cadastro_formulario_titulo > p:last-child {
+    color: #77717b;
+    font-size: 14px;
+}
+
+.cadastro_formulario label {
+    display: block;
+    margin: 16px 0 7px;
+    color: #30283a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cadastro_formulario input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #dcd5df;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #191525;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cadastro_formulario input::placeholder {
+    color: #9a939e;
+}
+
+.cadastro_formulario input:focus {
+    border-color: #8c6b8f;
+    box-shadow: 0 0 0 3px rgba(140, 107, 143, 0.14);
+}
+
+.cadastro_campos_senha {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.cadastro_mensagem {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid #e7d6ae;
+    border-radius: 8px;
+    background: #fbf5e8;
+    color: #51401f;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cadastro_botao {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 25px;
+    background: #191525;
+    color: #f0ce89;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.cadastro_botao:hover {
+    transform: translateY(-1px);
+    background: #30263d;
+}
+
+.cadastro_login {
+    margin-top: 20px;
+    color: #77717b;
+    font-size: 13px;
+    text-align: center;
+}
+
+.cadastro_login span {
+    color: #51465f;
+    font-weight: 700;
+}
+
+.cadastro_voltar {
+    display: block;
+    width: fit-content;
+    margin: 18px auto 0;
+    color: #51465f;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.cadastro_voltar:hover {
+    color: #8c6b36;
+    text-decoration: underline;
+}
+
+.cadastro_recuperar {
+    display: block;
+    margin: 12px 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: #51465f;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.cadastro_recuperar:hover {
+    color: #8c6b36;
+    text-decoration: underline;
+}
+
+.cadastro_recuperacao {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid #e7d6ae;
+    border-radius: 8px;
+    background: #fbf5e8;
+}
+
+.cadastro_recuperar_botao {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 20px;
+    background: #51465f;
+    color: #fff;
+    cursor: pointer;
+}
+
+@media (min-width: 900px) {
+    .cadastro_campos_senha {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 760px) {
+    .pagina_cadastro {
+        min-height: auto;
+        padding: 42px 5%;
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .cadastro_apresentacao {
+        max-width: 560px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .cadastro_apresentacao h1 {
+        font-size: 44px;
+    }
+
+    .cadastro_apresentacao > p {
+        margin: 0 auto;
+    }
+
+    .cadastro_detalhe {
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .cadastro_formulario {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 420px) {
+    .pagina_cadastro {
+        padding: 34px 16px;
+    }
+
+    .cadastro_apresentacao h1 {
+        font-size: 38px;
+    }
+
+    .cadastro_formulario {
+        padding: 24px 18px;
+    }
+}
+
+

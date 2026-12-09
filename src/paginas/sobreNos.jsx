@@ -11,8 +11,8 @@ function Sobre() {
                     <span className="sobre_subtitulo">CONHEÇA A BLOOM</span>
 
                     <h1>
-                        Histórias que fazem
-                        <span> florescer </span>
+                        Histórias que f
+                        <span>azem florescer </span>
                     </h1>
 
                     <p>

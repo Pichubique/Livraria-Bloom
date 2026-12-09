@@ -72,14 +72,19 @@ function Catalogo({livros = [], adicionarAoCarrinho}){
 
                 <div className='lista_filtros'>
 
-                 {generos.map(genero => (
-                 <button
-                    key={genero}
-                    className={generoSelecionado === genero ? 'filtro_ativo' : ''}
-                    onClick={() => setGeneroSelecionado(genero)}
-                >
-                    {genero}
-                </button>
+                 {generos.map(genero =>(
+                    <label key={genero} className='filtro_checkbox'>
+                        <input type="checkbox"
+                        checked={generoSelecionado === genero}
+                        onChange={() => setGeneroSelecionado(
+                            generoSelecionado === genero ? 'Todos': genero
+                        )} 
+
+                        />
+
+                        <span>{genero}</span>
+                    </label>
+                 
             ))}
 
         </div>

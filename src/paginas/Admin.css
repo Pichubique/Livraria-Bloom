@@ -88,9 +88,9 @@ border-bottom: 1px solid #393044;
 
 .admin_indicadores{
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    margin-bottom: 35px;    
+    margin-bottom: 35px;
 }
 
 .admin_card{
@@ -251,5 +251,17 @@ border-bottom: 1px solid #393044;
         width: 100%;
         min-width: 0;
         padding: 25px 18px;
+    }
+}
+
+@media (max-width: 900px){
+    .admin_indicadores{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px){
+    .admin_indicadores{
+        grid-template-columns: 1fr;
     }
 }

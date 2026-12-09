@@ -53,6 +53,7 @@
 .lista_filtros button {
     background: transparent;
     border: 1px solid #393044;
+    
     border-radius: 7px;
     color: #d0c9d5;
     padding: 10px;
@@ -196,10 +197,53 @@
         grid-template-columns: 1fr;
     }
 
-    .lista_filtros {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
+   
+.lista_filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filtro_checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: 1px solid #393040;
+    border-radius: 7px;
+    color: #d000;    
+}
+
+.filtro_checkbox:hover {
+    color: #f0ce89;
+}
+
+.filtro_checkbox input {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    border: 1px solid #393044;
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.filtro_checkbox input:checked {
+    background-color: #f0ce89;
+    border-color: #f0ce89;
+}
+
+.filtro_checkbox input:checked::after {
+    content: '✓';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #191525;
+    font-size: 13px;
+    font-weight: bold;
+}
+
 
     .livros_catalogo {
         grid-template-columns: repeat(2, minmax(0, 1fr));

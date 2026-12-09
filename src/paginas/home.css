@@ -227,6 +227,7 @@ background-repeat: no-repeat;
 .destaques_home .livroCard .preco {
     color: #f0ce89;
     font-size: 17px;
+    text-align: center;
     font-weight: bold;
     margin-top: auto;
     padding-top: 8px;

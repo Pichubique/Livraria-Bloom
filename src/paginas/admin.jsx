@@ -53,10 +53,6 @@ import './Admin.css'
                       Livros
                  </button>
 
-                 <button onClick={() => setSecaoAtiva('Pedidos')}>
-                     Pedidos
-                </button>
-
                  <button onClick={() => setSecaoAtiva('Clientes')}>
                      Clientes
                  </button>
@@ -97,7 +93,19 @@ import './Admin.css'
 )}
 
             <section className="admin_conteudo">
-                {secaoAtiva === 'Visão geral' && (
+
+            {secaoAtiva === 'Clientes' && (
+            <section className="admin_secao">
+            <h2>Clientes cadastrados</h2>
+
+            <p>
+                A lista de clientes será exibida aqui
+                quando os dados do cadastro estiverem conectados.
+            </p>
+            </section>
+                )}
+
+            {secaoAtiva === 'Visão geral' && (
                 <header className="admin_topo">
                     <div>
                         <h1>{secaoAtiva}</h1>
@@ -144,6 +152,26 @@ import './Admin.css'
                 </strong>
 
              </article>
+
+             <article className='admin_card'>
+                        <h3>Usuários online</h3>
+                        <strong>-</strong>
+                    </article>
+
+                    <article className='admin_card'>
+                        <h3>Visitantes hoje</h3>
+                        <strong>-</strong>
+                    </article>
+
+                     <article className='admin_card'>
+                        <h3>Visitantes nesta semana</h3>
+                        <strong>-</strong>
+                    </article>
+
+                     <article className='admin_card'>
+                        <h3>Visitantes neste mês</h3>
+                        <strong>-</strong>
+                    </article>
 
                 </section>
                 )}

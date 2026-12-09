@@ -5,6 +5,7 @@ import Home from './paginas/home'
 import Catalogo from './paginas/catalogo'
 import Admin from './paginas/admin'
 import Carrinho from './paginas/Carrinho'
+import Cadastro from './paginas/cadastro'
 import Sobre from './paginas/sobreNos'
 import FinalizarCompra from './paginas/FinalizarCompra'
 import {
@@ -103,7 +104,20 @@ function App() {
   const [mostrarCarrinho, setMostrarCarrinho] = useState(false)
   const [termoBusca, setTermoBusca] = useState('')
   const [paginaAtual, setPaginaAtual] = useState(1)
+   const [nomeUsuario, setNomeUsuario] = useState(
+    () => localStorage.getItem('bloom_usuario') || ''
+  )
 
+  function concluirCadastro(nome){
+    localStorage.setItem('bloom_usuario', nome)
+    setNomeUsuario(nome)
+  }
+
+ function sairDaConta(){
+    localStorage.removeItem('bloom_usuario')
+    setNomeUsuario('')
+    navegar('/')
+  }
   useEffect(() => {
 
   const catalogoSalvo = localStorage.getItem('bloom_catalogoV2')
@@ -460,7 +474,17 @@ const quantidadeCarrinho = carrinho.reduce(
      {/* ações do usuario */}
 
      <div className='acoes_usuario'>
-    <a href="#">♙ Entrar</a>
+       {nomeUsuario ? (
+      <div className='usuario_logado_container'>
+        <span className='usuario_logado'>♙ Olá, {nomeUsuario}</span>
+        <button className='botao_sair' type='button' onClick={sairDaConta}>Sair</button>
+      </div>
+    ) : (
+      <div className='acoes_desconectado'>
+        <Link to="/cadastro"> Criar conta</Link>
+        <Link to="/login"> | Login</Link>
+      </div>
+    )}
 
     <span className='separador'></span>
 
@@ -572,6 +596,14 @@ const quantidadeCarrinho = carrinho.reduce(
     carrinho={carrinho}
     setCarrinho={setCarrinho}/>}
     />
+
+    <Route
+    path='/cadastro'
+    element={<Cadastro  onCadastroConcluido={concluirCadastro}/> }/>
+
+    <Route
+    path='/login'
+    element={<Cadastro onCadastroConcluido={concluirCadastro} modo='login'/>}/>
 
     <Route path='sobre'
     element={<Sobre/>}/>
