@@ -613,15 +613,32 @@ footer{
         gap: 10px;
     }
 
-    .acoes_desconectado {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-
+  
     .botaoCarrinho {
         width: 55px;
         height: 42px;
     }
+}
+
+ .acoes_desconectado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acoes_desconectado a {
+    padding: 10px 16px;
+    background-color: #292337;
+    color: #f0ce89;
+    border: 1px solid #493044;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.acoes_desconectado a:hover {
+    background-color: #393044;
+    border-color: #f0ce89;
 }
 

@@ -208,10 +208,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    width: 100%;
+    padding: 10px 12px;
+
     background: transparent;
-    border: 1px solid #393040;
+    border: 1px solid #393044;
     border-radius: 7px;
-    color: #d000;    
+
+    color: #d0c9d5;
+    font-size: 14px;
+    cursor: pointer;
 }
 
 .filtro_checkbox:hover {

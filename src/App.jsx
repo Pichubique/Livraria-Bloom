@@ -436,6 +436,7 @@ const quantidadeCarrinho = carrinho.reduce(
 
   return(
     <>
+
     <header className='cabecalho'>
 
       <div className='cabecalho_conteudo'>
@@ -482,7 +483,7 @@ const quantidadeCarrinho = carrinho.reduce(
     ) : (
       <div className='acoes_desconectado'>
         <Link to="/cadastro"> Criar conta</Link>
-        <Link to="/login"> | Login</Link>
+        <Link to="/login">Login</Link>
       </div>
     )}
 
